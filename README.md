@@ -1,3 +1,30 @@
-This Homebrew tap contains formulae for my projects.
+# Homebrew Formulae
 
-> The formulae in this repository are automatically updated via CI.
+<p align="center">
+<a href="LICENSE"><img src="https://img.shields.io/github/license/jae-labs/homebrew-formulae" alt="License"></a>
+<a href="https://github.com/jae-labs/homebrew-formulae/issues"><img src="https://img.shields.io/github/issues/jae-labs/homebrew-formulae" alt="GitHub issues"></a>
+<a href="https://github.com/jae-labs/homebrew-formulae/stargazers"><img src="https://img.shields.io/github/stars/jae-labs/homebrew-formulae" alt="GitHub stars"></a>
+<a href="https://github.com/jae-labs/homebrew-formulae/network"><img src="https://img.shields.io/github/forks/jae-labs/homebrew-formulae" alt="GitHub forks"></a>
+<a href="https://buymeacoffee.com/luiz1361"><img src="https://img.shields.io/badge/Buy%20Me%20A%20Coffee-donate-orange.svg?logo=buymeacoffee" alt="Buy Me A Coffee"></a>
+</p>
+
+Homebrew tap containing formulae for JAE Labs projects. Formulae are updated automatically via CI.
+
+## Quick Start
+
+```bash
+brew tap jae-labs/formulae https://github.com/jae-labs/homebrew-formulae
+brew install jae-labs/formulae/flashcards
+```
+
+## Contributing
+
+See [CONTRIBUTING.md](https://github.com/jae-labs/homebrew-formulae?tab=contributing-ov-file).
+
+## License
+
+See [LICENSE](LICENSE).
+
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=jae-labs/homebrew-formulae&type=date&legend=top-left)](https://www.star-history.com/#jae-labs/homebrew-formulae&type=date&legend=top-left)
