@@ -1,0 +1,51 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    name: Repository checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Check Ruby formula syntax
+        run: |
+          while IFS= read -r -d '' formula; do
+            ruby -c "$formula"
+          done < <(git ls-files -z '*.rb')
+      - name: Verify Flashcards release checksums
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import re
+          import subprocess
+          import tempfile
+          from pathlib import Path
+
+          formula = Path("flashcards.rb").read_text()
+          version = re.search(r"^  version '([^']+)'$", formula, re.M)
+          assets = re.findall(r'url "(https://github\.com/jae-labs/flashcards/releases/download/[^"]+)"\s+sha256 \'([0-9a-f]{64})\'', formula)
+          if not version or len(assets) != 2:
+              raise SystemExit("Expected a version and two SHA-256-pinned Flashcards assets")
+          expected = {f"flashcards-darwin-{arch}" for arch in ("arm64", "amd64")}
+          if {url.rsplit("/", 1)[-1] for url, _ in assets} != expected:
+              raise SystemExit("Expected the macOS ARM64 and AMD64 assets")
+          with tempfile.TemporaryDirectory() as temp:
+              for index, (url, digest) in enumerate(assets):
+                  if f"/releases/download/{version.group(1)}/" not in url:
+                      raise SystemExit("Asset version does not match the formula")
+                  target = Path(temp) / str(index)
+                  subprocess.run(["curl", "--fail", "--location", "--silent", "--show-error", "--retry", "3", "--output", str(target), url], check=True)
+                  actual = hashlib.file_digest(target.open("rb"), "sha256").hexdigest()
+                  if actual != digest:
+                      raise SystemExit(f"Checksum mismatch: {url}")
+          PY
