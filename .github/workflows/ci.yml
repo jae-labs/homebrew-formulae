@@ -53,6 +53,23 @@ jobs:
           if {url.rsplit("/", 1)[-1] for url, _ in assets} != expected:
               raise SystemExit("Expected the macOS ARM64 and AMD64 assets")
           with tempfile.TemporaryDirectory() as temp:
+              verifier = None
+              if tag not in legacy_tags:
+                  # Pin the verifier independently of runner image updates.
+                  archive = Path(temp) / "gh.tar.gz"
+                  subprocess.run([
+                      "curl", "--fail", "--location", "--silent", "--show-error", "--retry", "3",
+                      "--output", str(archive),
+                      "https://github.com/cli/cli/releases/download/v2.106.0/gh_2.106.0_linux_amd64.tar.gz",
+                  ], check=True)
+                  with archive.open("rb") as stream:
+                      if hashlib.file_digest(stream, "sha256").hexdigest() != "a476449fa9625413c54a3734eded62e9e480e49f421ff08e7f3b3879c059a033":
+                          raise SystemExit("GitHub CLI checksum mismatch")
+                  subprocess.run([
+                      "tar", "-xzf", str(archive), "-C", temp, "--strip-components=2",
+                      "gh_2.106.0_linux_amd64/bin/gh",
+                  ], check=True)
+                  verifier = str(Path(temp) / "gh")
               for index, (url, digest) in enumerate(assets):
                   if f"/releases/download/{version.group(1)}/" not in url:
                       raise SystemExit("Asset version does not match the formula")
@@ -61,9 +78,9 @@ jobs:
                   actual = hashlib.file_digest(target.open("rb"), "sha256").hexdigest()
                   if actual != digest:
                       raise SystemExit(f"Checksum mismatch: {url}")
-                  if tag not in legacy_tags:
+                  if verifier is not None:
                       subprocess.run([
-                          "gh", "attestation", "verify", str(target),
+                          verifier, "attestation", "verify", str(target),
                           "--repo", "jae-labs/flashcards",
                           "--signer-workflow", "jae-labs/flashcards/.github/workflows/release.yml",
                           "--source-ref", "refs/heads/main",
