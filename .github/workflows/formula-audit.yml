@@ -1,0 +1,37 @@
+name: Homebrew formula audit
+on:
+  pull_request:
+    paths:
+      - flashcards.rb
+      - .github/workflows/formula-audit.yml
+  push:
+    branches: [main]
+    paths:
+      - flashcards.rb
+      - .github/workflows/formula-audit.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: formula-audit-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    name: Audit Flashcards formula
+    runs-on: macos-15
+    timeout-minutes: 10
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+      HOMEBREW_NO_ANALYTICS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Audit the formula from this checkout
+        run: |
+          brew tap-new ci/local-audit --no-git
+          cp flashcards.rb "$(brew --repository ci/local-audit)/Formula/flashcards.rb"
+          brew audit --formula ci/local-audit/flashcards
