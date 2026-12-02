@@ -34,4 +34,7 @@ jobs:
         run: |
           brew tap-new ci/local-audit --no-git
           cp flashcards.rb "$(brew --repository ci/local-audit)/Formula/flashcards.rb"
+          export XDG_CONFIG_HOME="$(mktemp -d "$RUNNER_TEMP/brew-audit-config.XXXXXX")"
+          # Trust only the checked-out formula, in this job's temporary config.
+          brew trust --formula ci/local-audit/flashcards
           brew audit --formula ci/local-audit/flashcards
