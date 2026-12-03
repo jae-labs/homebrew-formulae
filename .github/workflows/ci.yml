@@ -42,7 +42,7 @@ jobs:
           from pathlib import Path
 
           formula = Path("flashcards.rb").read_text()
-          versions = re.findall(r"""^  version (['"])v?([0-9]+\.[0-9]+\.[0-9]+)\1$""", formula, re.M)
+          versions = re.findall(r"""^  version (['"])v?([0-9]+\.[0-9]+\.[0-9]+(?:[.-][A-Za-z0-9]+)*)\1$""", formula, re.M)
           assets = re.findall(
               r"""^ +url "(https://github\.com/jae-labs/flashcards/releases/download/[^"/]+/[^"/]+)"\n"""
               r""" +sha256 (['"])([0-9a-f]{64})\2$""", formula, re.M,
