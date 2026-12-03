@@ -1,7 +1,6 @@
 class Flashcards < Formula
   desc "AI-powered CLI for studying with flashcards"
   homepage "https://github.com/jae-labs/flashcards"
-  version "0.0.12"
   license "MIT"
 
   if OS.mac?
