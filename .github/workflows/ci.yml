@@ -42,16 +42,27 @@ jobs:
           from pathlib import Path
 
           formula = Path("flashcards.rb").read_text()
-          version = re.search(r"^  version '([^']+)'$", formula, re.M)
-          assets = re.findall(r'url "(https://github\.com/jae-labs/flashcards/releases/download/[^"]+)"\s+sha256 \'([0-9a-f]{64})\'', formula)
-          if not version or len(assets) != 2:
-              raise SystemExit("Expected a version and two SHA-256-pinned Flashcards assets")
-          tag = version.group(1)
+          tag_pattern = r"v[0-9]+\.[0-9]+\.[0-9]+(?:[.-][A-Za-z0-9]+)*"
+          asset_url = rf"https://github\.com/jae-labs/flashcards/releases/download/{tag_pattern}/flashcards-darwin-(?:arm64|amd64)"
+          assets = re.findall(rf"""^ +url "({asset_url})"\n +sha256 (['"])([0-9a-f]{{64}})\2$""", formula, re.M)
+          if len(assets) != 2:
+              raise SystemExit("Expected two SHA-256-pinned Flashcards assets")
+          tags = {url.rsplit("/", 2)[-2] for url, _, _ in assets}
+          if len(tags) != 1:
+              raise SystemExit("The macOS assets must come from the same Flashcards tag")
+          tag = tags.pop()
+          release_url = f"https://github.com/jae-labs/flashcards/releases/download/{tag}"
+          expected = {f"{release_url}/flashcards-darwin-{arch}" for arch in ("arm64", "amd64")}
+          if {url for url, _, _ in assets} != expected:
+              raise SystemExit("Expected the two exact macOS assets for the Flashcards tag")
+          # Older formula revisions may explicitly specify the version; it must agree with the URLs.
+          declarations = re.findall(r"^ +version\b.*$", formula, re.M)
+          if declarations:
+              quoted_tag = re.fullmatch(rf""" +version (['"])(v?{tag_pattern[1:]})\1""", declarations[0])
+              if len(declarations) != 1 or not quoted_tag or f"v{quoted_tag[2].removeprefix('v')}" != tag:
+                  raise SystemExit("Explicit formula version does not match the Flashcards tag")
           # Only releases already published before the provenance rollout are checksum-only.
           legacy_tags = {f"v0.0.{patch}" for patch in range(1, 11)}
-          expected = {f"flashcards-darwin-{arch}" for arch in ("arm64", "amd64")}
-          if {url.rsplit("/", 1)[-1] for url, _ in assets} != expected:
-              raise SystemExit("Expected the macOS ARM64 and AMD64 assets")
           with tempfile.TemporaryDirectory() as temp:
               verifier = None
               if tag not in legacy_tags:
@@ -70,9 +81,7 @@ jobs:
                       "gh_2.106.0_linux_amd64/bin/gh",
                   ], check=True)
                   verifier = str(Path(temp) / "gh")
-              for index, (url, digest) in enumerate(assets):
-                  if f"/releases/download/{version.group(1)}/" not in url:
-                      raise SystemExit("Asset version does not match the formula")
+              for index, (url, _, digest) in enumerate(assets):
                   target = Path(temp) / str(index)
                   subprocess.run(["curl", "--fail", "--location", "--silent", "--show-error", "--retry", "3", "--output", str(target), url], check=True)
                   actual = hashlib.file_digest(target.open("rb"), "sha256").hexdigest()
