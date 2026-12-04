@@ -21,6 +21,10 @@ brew install jae-labs/formulae/flashcards
 
 See [CONTRIBUTING.md](https://github.com/jae-labs/homebrew-formulae?tab=contributing-ov-file).
 
+## Agent Notes
+
+See [AGENTS.md](AGENTS.md).
+
 ## License
 
 See [LICENSE](LICENSE).
