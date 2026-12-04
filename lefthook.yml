@@ -1,0 +1,14 @@
+---
+pre-commit:
+  jobs:
+    - name: ruby-syntax
+      glob: "**/*.rb"
+      run: ruby -c {staged_files}
+    - name: markdown-lint
+      glob: "**/*.md"
+      run: markdownlint-cli2 {staged_files}
+    - name: github-actions-lint
+      glob: ".github/workflows/*.{yml,yaml}"
+      run: actionlint {staged_files}
+    - name: secrets-scan
+      run: gitleaks protect --staged --redact --verbose
