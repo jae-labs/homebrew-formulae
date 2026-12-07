@@ -11,7 +11,7 @@ concurrency:
 jobs:
   shared-ci:
     name: Organization CI
-    uses: jae-labs/.github/.github/workflows/ci-homebrew-formulae.yml@bb0549ba5ec4a9a41bb9828cf3faf4e40f5f2db8
+    uses: jae-labs/.github/.github/workflows/ci-homebrew-formulae.yml@b9dce76e8f3b531591bd397393f1f1db1e2b6f05
     permissions:
       contents: read
       actions: read
