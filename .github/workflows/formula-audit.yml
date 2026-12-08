@@ -12,6 +12,6 @@ permissions:
 
 jobs:
   audit:
-    uses: jae-labs/.github/.github/workflows/homebrew-formula-audit.yml@7f25ce1d354202145904e981283935deb0e90b9e
+    uses: jae-labs/.github/.github/workflows/homebrew-formula-audit.yml@main
     secrets:
       HONEYCOMB_API_KEY: ${{ secrets.HONEYCOMB_API_KEY }}
