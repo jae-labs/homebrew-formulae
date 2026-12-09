@@ -1,0 +1,27 @@
+# Ruby / Bundler
+.bundle/
+vendor/bundle/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Logs and temporary files
+*.log
+tmp/
+
+# Agent and AI tooling state
+.claude/
+.codex/
+.antigravitycli/
