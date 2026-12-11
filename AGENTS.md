@@ -14,7 +14,9 @@
 - Formulae are updated automatically by release CI in upstream repos; avoid manual version/SHA edits unless fixing a broken release or template issue.
 - Preserve checksum verification (`sha256`) and Homebrew formula conventions; never weaken or remove integrity checks.
 - All code changes must go through a pull request with passing CI checks; merge only after CI passes.
-- Every time code changes, scan and update affected docs, tests, and CI workflows in the same change.
+- Update affected docs and CI workflows in the same change when needed.
+- Keep tests aligned with behavior changes. Add tests for new behavior, update tests when behavior changes, and remove tests for deleted behavior while keeping coverage for behavior that remains.
+- Use synthetic fixtures, assert observable outcomes, and run the relevant tests before submitting changes.
 
 ## Engineering Principles & Org Standards
 
