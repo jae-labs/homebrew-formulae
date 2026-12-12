@@ -13,7 +13,6 @@
 
 - Formulae are updated automatically by release CI in upstream repos; avoid manual version/SHA edits unless fixing a broken release or template issue.
 - Preserve checksum verification (`sha256`) and Homebrew formula conventions; never weaken or remove integrity checks.
-- All code changes must go through a pull request with passing CI checks; merge only after CI passes.
 - Update affected docs and CI workflows in the same change when needed.
 
 ## Testing
