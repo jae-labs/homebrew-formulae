@@ -1,9 +1,9 @@
-name: CI
+name: QA native Homebrew smoke
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened]
-  workflow_dispatch:
+    types: [opened]
+    branches: [qa/native-intel-smoke-proof-base]
 
 permissions: {}
 
@@ -14,7 +14,7 @@ concurrency:
 jobs:
   shared-ci:
     name: Organization CI
-    uses: jae-labs/.github/.github/workflows/reusable-ci-homebrew.yml@main
+    uses: jae-labs/.github/.github/workflows/reusable-ci-homebrew.yml@e2604d7b8078121cf7fa2730a14d8fb7c14f007c
     permissions:
       contents: read
       pull-requests: read
