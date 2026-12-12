@@ -15,8 +15,10 @@
 - Preserve checksum verification (`sha256`) and Homebrew formula conventions; never weaken or remove integrity checks.
 - All code changes must go through a pull request with passing CI checks; merge only after CI passes.
 - Update affected docs and CI workflows in the same change when needed.
-- Keep tests aligned with behavior changes. Add tests for new behavior, update tests when behavior changes, and remove tests for deleted behavior while keeping coverage for behavior that remains.
-- Use synthetic fixtures, assert observable outcomes, and run the relevant tests before submitting changes.
+
+## Testing
+
+Follow the [JAE Labs testing guidelines](https://github.com/jae-labs/.github/blob/main/AGENTS.md#testing).
 
 ## Engineering Principles & Org Standards
 
