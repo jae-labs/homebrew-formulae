@@ -14,7 +14,7 @@ Homebrew tap containing formulae for JAE Labs projects. Formulae are updated aut
 ## Quick Start
 
 ```bash
-brew tap jae-labs/formulae https://github.com/jae-labs/homebrew-formulae
+brew tap jae-labs/formulae
 brew install jae-labs/formulae/flashcards
 ```
 
