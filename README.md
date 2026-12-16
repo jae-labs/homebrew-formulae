@@ -11,11 +11,22 @@
 
 Homebrew tap containing formulae for JAE Labs projects. Formulae are updated automatically via CI.
 
+## Stack
+
+- **Packaging:** Homebrew tap (Ruby formulae)
+- **Verification:** Ruby syntax checks, SHA-256 and release attestation verification, `brew audit`
+
 ## Quick Start
 
 ```bash
 brew tap jae-labs/formulae
 brew install jae-labs/formulae/flashcards
+```
+
+## Project Structure
+
+```text
+flashcards.rb       Homebrew formula for jae-labs/flashcards (macOS arm64 and amd64)
 ```
 
 ## Contributing
