@@ -5,11 +5,11 @@ class Flashcards < Formula
 
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/jae-labs/flashcards/releases/download/v0.0.110/flashcards-darwin-arm64"
-      sha256 "eb459915f03e185e9585b6b16720ec460df56a10cadf7fc6e5f1e915397a519d"
+      url "https://github.com/jae-labs/flashcards/releases/download/v0.0.111/flashcards-darwin-arm64"
+      sha256 "97a00e57a8782265a1fc9488c4d21519484b98429ffdf683ef1919e2e5fbe530"
     elsif Hardware::CPU.intel?
-      url "https://github.com/jae-labs/flashcards/releases/download/v0.0.110/flashcards-darwin-amd64"
-      sha256 "69969e83731dec18de8a57b1f7c22db367661a96b25c7432282d2b6a72c21f0e"
+      url "https://github.com/jae-labs/flashcards/releases/download/v0.0.111/flashcards-darwin-amd64"
+      sha256 "92ac8fc1252664bfa9edfa825a806a3fbe2de19a3643cad7286c9fc7057170b1"
     end
   end
 
